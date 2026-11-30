@@ -3,8 +3,6 @@
 //   supabase functions deploy field-desk --no-verify-jwt
 // Set secrets in Supabase:
 //   supabase secrets set GEMINI_API_KEY=your_key ALLOWED_ORIGIN=https://<user>.github.io
-// Optional Luna override:
-//   supabase secrets set LUNA_API_KEY=your_key LUNA_BASE_URL=https://api.openai.com/v1 LUNA_MODEL=gpt-5.6-luna
 
 import { GoogleGenAI, ThinkingLevel, Type } from 'npm:@google/genai@1.34.0';
 
