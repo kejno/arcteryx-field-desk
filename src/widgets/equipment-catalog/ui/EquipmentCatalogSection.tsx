@@ -35,8 +35,8 @@ export function EquipmentCatalogSection({
           <h2 className="font-display text-2xl font-bold tracking-tight text-[#14181C]">
             Technical Equipment Catalog
           </h2>
-          <p className="text-sm text-[#5B626A] mt-1">
-            Verified pack weights, weather membranes, and live {currency} pricing
+          <p className="text-sm text-[#5B626A] mt-1 tabular-nums">
+            {filteredCatalog.length} items · Verified pack weights, weather membranes, and live {currency} pricing
           </p>
         </div>
 
