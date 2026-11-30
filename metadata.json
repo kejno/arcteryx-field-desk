@@ -1,0 +1,8 @@
+{
+  "name": "Arc'teryx Field Desk — Alpine Gear & Weather Agent",
+  "description": "AI-powered alpine equipment and expedition weather concierge connected to live Open-Meteo, Wikipedia, and Frankfurter ECB APIs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

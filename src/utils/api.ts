@@ -1,0 +1,29 @@
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
+
+export function apiUrl(routePath: string): string {
+  const normalizedRoute = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  const base = (RAW_API_BASE && RAW_API_BASE.length > 0 ? RAW_API_BASE : '/api').replace(
+    /\/+$/,
+    ''
+  );
+  return `${base}${normalizedRoute}`;
+}
+
+export function getApiHeaders(includeJsonContentType = false): Record<string, string> {
+  const headers: Record<string, string> = {};
+  if (includeJsonContentType) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
+  if (anonKey) {
+    headers.apikey = anonKey;
+    headers.Authorization = `Bearer ${anonKey}`;
+  }
+  return headers;
+}
+
+export function assetUrl(assetPath: string): string {
+  const clean = assetPath.replace(/^\/+/, '');
+  const base = import.meta.env.BASE_URL || './';
+  return `${base.endsWith('/') ? base : `${base}/`}${clean}`;
+}
