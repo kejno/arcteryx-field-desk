@@ -20,6 +20,35 @@ interface GearItem {
   conditions: string[];
   fabricSpec: string;
   summary: string;
+  imageFile: string;
+}
+
+const PUBLIC_SITE_URL = (
+  Deno.env.get('PUBLIC_SITE_URL') || 'https://kejno.github.io/arcteryx-field-desk'
+).replace(/\/+$/, '');
+
+const IMAGE_BASE_URL = (
+  Deno.env.get('IMAGE_BASE_URL') || `${PUBLIC_SITE_URL}/src/assets/images`
+).replace(/\/+$/, '');
+
+function enrichCatalogItem(item: GearItem) {
+  return {
+    sku: item.sku,
+    name: item.name,
+    category: item.category,
+    layerRole: item.layerRole,
+    priceUsd: item.priceUsd,
+    weightGrams: item.weightGrams,
+    waterproofRating: item.waterproofRating,
+    tempRangeC: item.tempRangeC,
+    windRating: item.windRating,
+    activities: item.activities,
+    conditions: item.conditions,
+    fabricSpec: item.fabricSpec,
+    summary: item.summary,
+    imageUrl: `${IMAGE_BASE_URL}/${item.imageFile}`,
+    productUrl: `${PUBLIC_SITE_URL}/?sku=${encodeURIComponent(item.sku)}#equipment`,
+  };
 }
 
 const ARCTERYX_CATALOG: GearItem[] = [
@@ -38,6 +67,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '3L GORE-TEX ePE membrane with C-KNIT backer and pit zips',
     summary:
       'Packable 3-layer alpine waterproof hardshell built for sustained mountain rain, exposed ridgeline wind, and fast-moving ascents.',
+    imageFile: 'gear_torrentshell_jacket_1796032630706.jpg',
   },
   {
     sku: 'ARC-ALPHA-SV',
@@ -54,6 +84,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'N100d 3L GORE-TEX PRO Most Rugged with WaterTight chest zips and RECCO',
     summary:
       'Flagship high-alpine storm armor engineered for severe rock, ice, and prolonged severe-weather expeditions.',
+    imageFile: 'gear_alpha_sv_jacket_1796044168609.jpg',
   },
   {
     sku: 'ARC-BETA-AR',
@@ -70,6 +101,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Hybrid N40d / N80d 3L GORE-TEX PRO with helmet-compatible DropHood collar',
     summary:
       'All-mountain hardshell balancing packability with reinforced shoulders and an articulated DropHood collar for four-season alpine crossings.',
+    imageFile: 'gear_beta_ar_jacket_1796044495180.jpg',
   },
   {
     sku: 'ARC-NORVAN-SH',
@@ -86,6 +118,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '13d nylon ripstop 3L GORE-TEX membrane with soft C-KNIT backer',
     summary:
       'Sub-200g waterproof alpine running shell stowing into a hydration vest pocket for sudden mountain squalls.',
+    imageFile: 'gear_norvan_shell_jacket_1796044495781.jpg',
   },
   {
     sku: 'ARC-ATOM-HD',
@@ -102,6 +135,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Coreloft Compact 60 g/m² synthetic insulation with stretch fleece side panels',
     summary:
       'Breathable synthetic insulated hoody that retains warmth even when damp during high-output climbs and chilly camp evenings.',
+    imageFile: 'gear_nano_puff_1796032631033.jpg',
   },
   {
     sku: 'ARC-CERIUM-HD',
@@ -118,6 +152,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '850-fill RDS European white goose down + Coreloft mapping in moisture zones',
     summary:
       'Ultralight high-warmth-to-weight alpine down belay hoody for freezing summits, dry subzero ridgelines, and backcountry camp.',
+    imageFile: 'gear_cerium_down_hoody_1796044165712.jpg',
   },
   {
     sku: 'ARC-THORIUM-HD',
@@ -134,6 +169,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '750-fill RDS grey goose down with Coreloft shoulder/cuff mapping and Arato 30 face',
     summary:
       'High-volume cold-weather down parka built with tougher Arato 30 face fabric for subzero belays and frozen basecamps.',
+    imageFile: 'gear_thorium_down_hoody_1796044337107.jpg',
   },
   {
     sku: 'ARC-ATOM-VEST',
@@ -150,6 +186,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Coreloft Compact 60 g/m² core insulation with fleece side gussets',
     summary:
       'Minimalist packable insulated core vest maintaining chest warmth under a hardshell while leaving arms unrestricted.',
+    imageFile: 'gear_atom_vest_1796044337643.jpg',
   },
   {
     sku: 'ARC-KYAN-QZ',
@@ -166,6 +203,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Polartec Power Stretch Pro 247 g/m² nylon-faced fleece',
     summary:
       'Abrasion-resistant four-way stretch thermal fleece midlayer designed to vent moisture smoothly beneath a hardshell.',
+    imageFile: 'gear_better_sweater_1796032631777.jpg',
   },
   {
     sku: 'ARC-CORMAC-LS',
@@ -182,6 +220,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Phasic LT 100% recycled gridded polyester wicking jersey',
     summary:
       'Ultralight next-to-skin base layer engineered for high-output sun protection in summer and rapid sweat transfer under shells.',
+    imageFile: 'gear_cormac_base_crew_1796044168065.jpg',
   },
   {
     sku: 'ARC-PROTON-HD',
@@ -198,6 +237,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Fortius Air 20 face fabric over Octa Loft breathable knit insulation',
     summary:
       'Self-regulating active alpine midlayer built to stay on continuously during sustained climbs without clammy overheating.',
+    imageFile: 'gear_proton_hoody_1796044496405.jpg',
   },
   {
     sku: 'ARC-RHO-LT',
@@ -214,6 +254,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Torrent 190 brushed stretch microfleece with Polygiene finish and deep chest zip',
     summary:
       'Trim-fit cold-weather base layer with a high collar and deep venting zip for winter ascents and multi-day cold routes.',
+    imageFile: 'gear_rho_zip_neck_1796044495847.jpg',
   },
   {
     sku: 'ARC-KONS-32',
@@ -230,6 +271,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '210d high-tenacity Cordura ripstop with dual-density shoulder harness',
     summary:
       'Structured 32-liter roll-top mountain pack engineered for alpine approaches, technical gear carriage, and multi-day hut routes.',
+    imageFile: 'gear_black_hole_pack_1796032631751.jpg',
   },
   {
     sku: 'ARC-MANTIS-26',
@@ -246,6 +288,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '100% recycled 420d ripstop nylon with aluminum frame sheet and hydration sleeve',
     summary:
       'Balanced 26-liter drawbridge-opening trail daypack with external stretch pockets for layers, poles, and hydration.',
+    imageFile: 'gear_mantis_26_pack_1796044168496.jpg',
   },
   {
     sku: 'ARC-BORA-65',
@@ -262,6 +305,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '420d Cordura + AC² 420d nylon composite with RotoGlide pivoting hipbelt',
     summary:
       'Full-suspension 65-liter expedition pack featuring a dynamic pivoting hipbelt and weatherproof storm lid for week-long traverses.',
+    imageFile: 'gear_bora_65_pack_1796044338618.jpg',
   },
   {
     sku: 'ARC-NORVAN-14',
@@ -278,6 +322,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: '70d Mini-Ripstop Cordura + breathable WarpKnit stretch mesh with twin 500ml flasks',
     summary:
       'Bounce-free 14-liter alpine trail running vest housing two 500ml chest flasks, poles, and an emergency waterproof shell.',
+    imageFile: 'gear_norvan_14_vest_1796044339534.jpg',
   },
   {
     sku: 'ARC-GAMMA-PT',
@@ -294,6 +339,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Fortius DW 2.0 four-way stretch double-weave nylon/elastane',
     summary:
       'Breathable abrasion-resistant softshell pant built for granite scrambles, windy traverses, and sustained mountain mileage.',
+    imageFile: 'gear_gamma_alpine_pant_1796044166830.jpg',
   },
   {
     sku: 'ARC-NORVAN-LD',
@@ -310,6 +356,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Vibram Megagrip Litebase 4mm lugs with dual-density EVA midsole',
     summary:
       'Waterproof long-distance mountain trail footwear delivering reliable wet-rock traction on slick roots, scree, and muddy passes.',
+    imageFile: 'gear_norvan_trail_shoe_1796044166737.jpg',
   },
   {
     sku: 'ARC-BETA-PT',
@@ -326,6 +373,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'N70p 3L GORE-TEX with C-KNIT backer, full 3/4 WaterTight side zips, and Keprotec cuffs',
     summary:
       'Packable waterproof alpine overtrousers with full side zippers for pulling on swiftly over trail shoes or crampons in a squall.',
+    imageFile: 'gear_beta_storm_pant_1796044338670.jpg',
   },
   {
     sku: 'ARC-VERTEX-AP',
@@ -342,6 +390,7 @@ const ARCTERYX_CATALOG: GearItem[] = [
     fabricSpec: 'Vibram XS Flash 2 climbing-zone outsole with TPU shank and 360° rubber rand',
     summary:
       'Precision waterproof approach shoe combining sticky rock-climbing edging control with ankle support on steep talus and ridges.',
+    imageFile: 'gear_vertex_approach_shoe_1796044339126.jpg',
   },
 ];
 
@@ -351,11 +400,11 @@ const SYSTEM_INSTRUCTION = `You are the Arc'teryx Field Desk Specialist — an e
 
 Your job:
 1. Whenever a user mentions a mountain destination, trail, park, or trip, ALWAYS call \`get_alpine_weather\` first to ground your recommendation in real live forecast data, and call \`get_destination_brief\` when regional/terrain context helps.
-2. Always call \`search_equipment_catalog\` to verify exact SKUs, weights (g), fabric specs, and USD prices before recommending products. Never invent SKUs or prices outside the catalog.
+2. Always call \`search_equipment_catalog\` to verify exact SKUs, weights (g), fabric specs, \`imageUrl\`, \`productUrl\`, and USD prices before recommending products. Never invent SKUs, URLs, or prices outside the catalog.
 3. If the user asks for pricing in a non-USD currency (or when their active currency is non-USD), call \`convert_currency\` to fetch the live exchange rate from Frankfurter ECB API.
 4. Structure your final reply cleanly in Markdown:
    - Start with a concise Conditions & Terrain Summary citing the real forecast numbers (temperature range, precipitation probability, wind speed, elevation).
-   - Provide a 3-layer or trip-specific Arc'teryx Equipment Kit citing exact product names, SKUs in brackets like \`[ARC-BETA-SL]\`, weights, and why each item fits the forecast.
+   - Provide a 3-layer or trip-specific Arc'teryx Equipment Kit linking each recommended item directly to its \`productUrl\` in Markdown (e.g. [Beta SL GORE-TEX Jacket](https://kejno.github.io/arcteryx-field-desk/?sku=ARC-BETA-SL#equipment)), citing exact SKUs in brackets like \`[ARC-BETA-SL]\`, weights, and why each item fits the forecast. You may also embed the product photo on its own line with \`![Product Name](imageUrl)\` when helpful.
    - End with a brief Pack Weight & Budget Total (in the requested currency if converted) and one practical field safety tip.
 5. Keep tone crisp, knowledgeable, direct, and concise — no marketing hype, no emojis.`;
 
@@ -769,7 +818,7 @@ async function handleAgentChat(body: {
             return { functionResponse: { id: call.id, name: call.name, response: { brief } } };
           }
           if (call.name === 'search_equipment_catalog') {
-            const items = filterCatalog(args);
+            const items = filterCatalog(args).map(enrichCatalogItem);
             items.forEach((item) => recommendedSkuSet.add(item.sku));
             toolCalls.push({
               tool: 'search_equipment_catalog',
@@ -866,7 +915,32 @@ Deno.serve(async (req: Request) => {
     }
 
     if (req.method === 'GET' && route === '/catalog') {
-      return jsonResponse(req, { items: ARCTERYX_CATALOG });
+      const skuParam = (url.searchParams.get('sku') ?? '').trim().toUpperCase();
+      const categoryParam = (url.searchParams.get('category') ?? '').trim().toLowerCase();
+      const qParam = (url.searchParams.get('q') ?? '').trim().toLowerCase();
+
+      const items = ARCTERYX_CATALOG.filter((item) => {
+        if (skuParam && item.sku.toUpperCase() !== skuParam) return false;
+        if (categoryParam && !item.category.toLowerCase().includes(categoryParam)) return false;
+        if (qParam) {
+          const haystack = [
+            item.sku,
+            item.name,
+            item.category,
+            item.layerRole,
+            item.fabricSpec,
+            item.summary,
+            ...item.activities,
+            ...item.conditions,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!haystack.includes(qParam)) return false;
+        }
+        return true;
+      }).map(enrichCatalogItem);
+
+      return jsonResponse(req, { items });
     }
 
     if (req.method === 'GET' && route === '/conditions') {

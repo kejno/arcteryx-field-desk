@@ -122,15 +122,24 @@ const TOOL_DECLARATIONS: FunctionDeclaration[] = [
   },
 ];
 
+const PUBLIC_SITE_URL = (
+  process.env.PUBLIC_SITE_URL || 'https://kejno.github.io/arcteryx-field-desk'
+).replace(/\/+$/, '');
+
+const IMAGE_BASE_URL = (process.env.IMAGE_BASE_URL || `${PUBLIC_SITE_URL}/src/assets/images`).replace(
+  /\/+$/,
+  ''
+);
+
 const SYSTEM_INSTRUCTION = `You are the Arc'teryx Field Desk Specialist — an experienced alpine guide and technical equipment advisor for Arc'teryx Equipment (North Vancouver, BC).
 
 Your job:
 1. Whenever a user mentions a mountain destination, trail, park, or trip, ALWAYS call \`get_alpine_weather\` first to ground your recommendation in real live forecast data, and call \`get_destination_brief\` when regional/terrain context helps.
-2. Always call \`search_equipment_catalog\` to verify exact SKUs, weights (g), fabric specs, and USD prices before recommending products. Never invent SKUs or prices outside the catalog.
+2. Always call \`search_equipment_catalog\` to verify exact SKUs, weights (g), fabric specs, \`imageUrl\`, \`productUrl\`, and USD prices before recommending products. Never invent SKUs, URLs, or prices outside the catalog.
 3. If the user asks for pricing in a non-USD currency (or when their active currency is non-USD), call \`convert_currency\` to fetch the live exchange rate from Frankfurter ECB API.
 4. Structure your final reply cleanly in Markdown:
    - Start with a concise Conditions & Terrain Summary citing the real forecast numbers (temperature range, precipitation probability, wind speed, elevation).
-   - Provide a 3-layer or trip-specific Arc'teryx Equipment Kit citing exact product names, SKUs in brackets like \`[ARC-BETA-SL]\`, weights, and why each item fits the forecast.
+   - Provide a 3-layer or trip-specific Arc'teryx Equipment Kit linking each item directly to its \`productUrl\` in Markdown, e.g. [Beta SL GORE-TEX Jacket](https://kejno.github.io/arcteryx-field-desk/?sku=ARC-BETA-SL#equipment), citing exact SKUs in brackets like \`[ARC-BETA-SL]\`, weights, and why each item fits the forecast.
    - End with a brief Pack Weight & Budget Total (in the requested currency if converted) and one practical field safety tip.
 5. Keep tone crisp, knowledgeable, direct, and concise — no marketing hype, no emojis.`;
 
@@ -182,6 +191,13 @@ async function executeAgentTool(
         category: typeof args.category === 'string' ? args.category : undefined,
         condition: typeof args.condition === 'string' ? args.condition : undefined,
         maxPriceUsd: typeof args.maxPriceUsd === 'number' ? args.maxPriceUsd : undefined,
+      }).map((item) => {
+        const fileName = item.imageUrl ? item.imageUrl.split('/').pop() : '';
+        return {
+          ...item,
+          imageUrl: fileName ? `${IMAGE_BASE_URL}/${fileName}` : item.imageUrl,
+          productUrl: `${PUBLIC_SITE_URL}/?sku=${encodeURIComponent(item.sku)}#equipment`,
+        };
       });
       items.forEach((item) => ctx.recommendedSkuSet.add(item.sku));
       ctx.toolCalls.push({

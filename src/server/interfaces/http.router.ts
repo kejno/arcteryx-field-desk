@@ -15,8 +15,49 @@ export function createApiRouter(): Router {
     res.json({ ok: true, timestamp: new Date().toISOString() });
   });
 
-  router.get('/catalog', (_req: Request, res: Response) => {
-    res.json({ items: ARCTERYX_CATALOG });
+  router.get('/catalog', (req: Request, res: Response) => {
+    const publicSiteUrl = (
+      process.env.PUBLIC_SITE_URL || 'https://kejno.github.io/arcteryx-field-desk'
+    ).replace(/\/+$/, '');
+    const imageBaseUrl = (process.env.IMAGE_BASE_URL || `${publicSiteUrl}/src/assets/images`).replace(
+      /\/+$/,
+      ''
+    );
+
+    const skuFilter = typeof req.query.sku === 'string' ? req.query.sku.trim().toUpperCase() : '';
+    const categoryFilter =
+      typeof req.query.category === 'string' ? req.query.category.trim().toLowerCase() : '';
+    const qFilter = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
+
+    const items = ARCTERYX_CATALOG.filter((item) => {
+      if (skuFilter && item.sku.toUpperCase() !== skuFilter) return false;
+      if (categoryFilter && !item.category.toLowerCase().includes(categoryFilter)) return false;
+      if (qFilter) {
+        const haystack = [
+          item.sku,
+          item.name,
+          item.category,
+          item.layerRole,
+          item.fabricSpec,
+          item.summary,
+          ...item.activities,
+          ...item.conditions,
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(qFilter)) return false;
+      }
+      return true;
+    }).map((item) => {
+      const fileName = item.imageUrl ? item.imageUrl.split('/').pop() : '';
+      return {
+        ...item,
+        imageUrl: fileName ? `${imageBaseUrl}/${fileName}` : item.imageUrl,
+        productUrl: `${publicSiteUrl}/?sku=${encodeURIComponent(item.sku)}#equipment`,
+      };
+    });
+
+    res.json({ items });
   });
 
   router.get('/conditions', async (req: Request, res: Response) => {

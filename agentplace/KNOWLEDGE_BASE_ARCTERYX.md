@@ -1,7 +1,12 @@
 # Arc'teryx Field Desk — Equipment Knowledge Base
 
 **Brand:** Arc'teryx Equipment (North Vancouver, British Columbia, Canada)  
+**Official Storefront / Field Desk:** https://kejno.github.io/arcteryx-field-desk/  
 **Domain Focus:** Technical alpine apparel, storm shells, insulation, layering systems, mountain packs, and trail/approach footwear.
+
+When recommending any product below:
+- Always include its image in Markdown using its `Image URL`: `![Product Name](Image URL)`
+- Always link directly to its product page on the site using `Product URL`: `[Product Name](Product URL)`
 
 ---
 
@@ -32,6 +37,8 @@
 - **Activities:** alpine, trekking, mountaineering, rain
 - **Conditions:** rain, heavy-rain, wind, snow, storm
 - **Fabric:** 3L GORE-TEX ePE membrane with C-KNIT backer and pit zips
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-BETA-SL#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_torrentshell_jacket_1796032630706.jpg
 - **Summary:** Packable 3-layer alpine waterproof hardshell built for sustained mountain rain, exposed ridgeline wind, and fast-moving ascents.
 
 #### [ARC-ALPHA-SV] Alpha SV GORE-TEX PRO Jacket
@@ -42,6 +49,8 @@
 - **Activities:** mountaineering, ice-climbing, expedition, winter-alpine
 - **Conditions:** storm, blizzard, heavy-rain, gale, snow, freezing
 - **Fabric:** N100d 3L GORE-TEX PRO Most Rugged with WaterTight chest zips and RECCO
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-ALPHA-SV#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_alpha_sv_jacket_1796044168609.jpg
 - **Summary:** Flagship high-alpine storm armor engineered for severe rock, ice, and prolonged severe-weather expeditions.
 
 #### [ARC-BETA-AR] Beta AR GORE-TEX PRO Jacket
@@ -52,6 +61,8 @@
 - **Activities:** mountaineering, ski-touring, alpine, trekking
 - **Conditions:** storm, snow, rain, wind, mixed-alpine
 - **Fabric:** Hybrid N40d / N80d 3L GORE-TEX PRO with helmet-compatible DropHood collar
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-BETA-AR#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_beta_ar_jacket_1796044495180.jpg
 - **Summary:** All-mountain hardshell balancing packability with reinforced shoulders and an articulated DropHood collar for four-season alpine crossings.
 
 #### [ARC-NORVAN-SH] Norvan Shell Running Jacket
@@ -62,6 +73,8 @@
 - **Activities:** trail-running, fastpacking, mountain-running
 - **Conditions:** rain, wind, mist, fast-ascent
 - **Fabric:** 13d nylon ripstop 3L GORE-TEX membrane with soft C-KNIT backer
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-NORVAN-SH#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_norvan_shell_jacket_1796044495781.jpg
 - **Summary:** Sub-200g waterproof alpine running shell stowing into a hydration vest pocket for sudden mountain squalls.
 
 ---
@@ -76,6 +89,8 @@
 - **Activities:** hiking, alpine, climbing, everyday
 - **Conditions:** cold, wind, cool, damp, alpine
 - **Fabric:** Coreloft Compact 60 g/m² synthetic insulation with stretch fleece side panels
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-ATOM-HD#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_nano_puff_1796032631033.jpg
 - **Summary:** Breathable synthetic insulated hoody that retains warmth even when damp during high-output climbs and chilly camp evenings.
 
 #### [ARC-CERIUM-HD] Cerium 850-Fill Down Hoody
@@ -86,6 +101,8 @@
 - **Activities:** mountaineering, winter-trek, bivouac, ski
 - **Conditions:** freezing, snow, subzero, cold
 - **Fabric:** 850-fill RDS European white goose down + Coreloft mapping in moisture zones
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-CERIUM-HD#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_cerium_down_hoody_1796044165712.jpg
 - **Summary:** Ultralight high-warmth-to-weight alpine down belay hoody for freezing summits, dry subzero ridgelines, and backcountry camp.
 
 #### [ARC-THORIUM-HD] Thorium 750-Fill Down Hoody
@@ -96,6 +113,8 @@
 - **Activities:** winter-expedition, belay, basecamp, winter-trek
 - **Conditions:** subzero, freezing, blizzard, cold, camp
 - **Fabric:** 750-fill RDS grey goose down with Coreloft shoulder/cuff mapping and Arato 30 face
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-THORIUM-HD#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_thorium_down_hoody_1796044337107.jpg
 - **Summary:** High-volume cold-weather down parka built with tougher Arato 30 face fabric for subzero belays and frozen basecamps.
 
 #### [ARC-ATOM-VEST] Atom Coreloft Insulated Vest
@@ -106,6 +125,8 @@
 - **Activities:** hiking, ski-touring, climbing, trail-running
 - **Conditions:** cool, wind, layering, damp
 - **Fabric:** Coreloft Compact 60 g/m² core insulation with fleece side gussets
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-ATOM-VEST#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_atom_vest_1796044337643.jpg
 - **Summary:** Minimalist packable insulated core vest maintaining chest warmth under a hardshell while leaving arms unrestricted.
 
 ---
@@ -120,6 +141,8 @@
 - **Activities:** trekking, ski-touring, hiking, camp
 - **Conditions:** cold, cool, dry, layering
 - **Fabric:** Polartec Power Stretch Pro 247 g/m² nylon-faced fleece
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-KYAN-QZ#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_better_sweater_1796032631777.jpg
 - **Summary:** Abrasion-resistant four-way stretch thermal fleece midlayer designed to vent moisture smoothly beneath a hardshell.
 
 #### [ARC-CORMAC-LS] Cormac Merino-Grid Base Crew
@@ -130,6 +153,8 @@
 - **Activities:** running, hiking, climbing, multi-day
 - **Conditions:** warm, humid, sun, layering, all-weather
 - **Fabric:** Phasic LT 100% recycled gridded polyester wicking jersey
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-CORMAC-LS#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_cormac_base_crew_1796044168065.jpg
 - **Summary:** Ultralight next-to-skin base layer engineered for high-output sun protection in summer and rapid sweat transfer under shells.
 
 #### [ARC-PROTON-HD] Proton Breathable Fleece Hoody
@@ -140,6 +165,8 @@
 - **Activities:** ice-climbing, ski-touring, alpine, mountaineering
 - **Conditions:** cold, high-output, wind, layering, snow
 - **Fabric:** Fortius Air 20 face fabric over Octa Loft breathable knit insulation
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-PROTON-HD#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_proton_hoody_1796044496405.jpg
 - **Summary:** Self-regulating active alpine midlayer built to stay on continuously during sustained climbs without clammy overheating.
 
 #### [ARC-RHO-LT] Rho Lightweight Zip Neck
@@ -150,6 +177,8 @@
 - **Activities:** ski-touring, winter-trek, mountaineering, snowshoeing
 - **Conditions:** freezing, cold, subzero, layering
 - **Fabric:** Torrent 190 brushed stretch microfleece with Polygiene finish and deep chest zip
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-RHO-LT#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_rho_zip_neck_1796044495847.jpg
 - **Summary:** Trim-fit cold-weather base layer with a high collar and deep venting zip for winter ascents and multi-day cold routes.
 
 ---
@@ -164,6 +193,8 @@
 - **Activities:** alpine, climbing, day-hike, hut-to-hut
 - **Conditions:** all-weather, rock, snow, rain
 - **Fabric:** 210d high-tenacity Cordura ripstop with dual-density shoulder harness
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-KONS-32#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_black_hole_pack_1796032631751.jpg
 - **Summary:** Structured 32-liter roll-top mountain pack engineered for alpine approaches, technical gear carriage, and multi-day hut routes.
 
 #### [ARC-MANTIS-26] Mantis 26 Technical Daypack
@@ -174,6 +205,8 @@
 - **Activities:** day-hike, fastpacking, travel, trekking
 - **Conditions:** all-weather, dry, cool, warm
 - **Fabric:** 100% recycled 420d ripstop nylon with aluminum frame sheet and hydration sleeve
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-MANTIS-26#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_mantis_26_pack_1796044168496.jpg
 - **Summary:** Balanced 26-liter drawbridge-opening trail daypack with external stretch pockets for layers, poles, and hydration.
 
 #### [ARC-BORA-65] Bora 65 Expedition Backpack
@@ -184,6 +217,8 @@
 - **Activities:** expedition, multi-day, backpacking, winter-trek
 - **Conditions:** all-weather, storm, snow, rain, heavy-load
 - **Fabric:** 420d Cordura + AC² 420d nylon composite with RotoGlide pivoting hipbelt
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-BORA-65#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_bora_65_pack_1796044338618.jpg
 - **Summary:** Full-suspension 65-liter expedition pack featuring a dynamic pivoting hipbelt and weatherproof storm lid for week-long traverses.
 
 #### [ARC-NORVAN-14] Norvan 14 Hydration Trail Vest
@@ -194,6 +229,8 @@
 - **Activities:** trail-running, fastpacking, ultra-marathon, day-hike
 - **Conditions:** all-weather, warm, rain, fast-ascent
 - **Fabric:** 70d Mini-Ripstop Cordura + breathable WarpKnit stretch mesh with twin 500ml flasks
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-NORVAN-14#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_norvan_14_vest_1796044339534.jpg
 - **Summary:** Bounce-free 14-liter alpine trail running vest housing two 500ml chest flasks, poles, and an emergency waterproof shell.
 
 ---
@@ -208,6 +245,8 @@
 - **Activities:** hiking, scrambling, trekking, mountaineering
 - **Conditions:** wind, cool, rock, mist
 - **Fabric:** Fortius DW 2.0 four-way stretch double-weave nylon/elastane
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-GAMMA-PT#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_gamma_alpine_pant_1796044166830.jpg
 - **Summary:** Breathable abrasion-resistant softshell pant built for granite scrambles, windy traverses, and sustained mountain mileage.
 
 #### [ARC-NORVAN-LD] Norvan LD 4 GORE-TEX Trail Shoe
@@ -218,6 +257,8 @@
 - **Activities:** trail-running, fastpacking, hiking, wet-trail
 - **Conditions:** rain, mud, wet, technical-trail
 - **Fabric:** Vibram Megagrip Litebase 4mm lugs with dual-density EVA midsole
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-NORVAN-LD#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_norvan_trail_shoe_1796044166737.jpg
 - **Summary:** Waterproof long-distance mountain trail footwear delivering reliable wet-rock traction on slick roots, scree, and muddy passes.
 
 #### [ARC-BETA-PT] Beta GORE-TEX Waterproof Pant
@@ -228,6 +269,8 @@
 - **Activities:** alpine, trekking, mountaineering, rain
 - **Conditions:** rain, heavy-rain, storm, snow, wind
 - **Fabric:** N70p 3L GORE-TEX with C-KNIT backer, full 3/4 WaterTight side zips, and Keprotec cuffs
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-BETA-PT#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_beta_storm_pant_1796044338670.jpg
 - **Summary:** Packable waterproof alpine overtrousers with full side zippers for pulling on swiftly over trail shoes or crampons in a squall.
 
 #### [ARC-VERTEX-AP] Vertex Alpine GTX Approach Shoe
@@ -238,4 +281,6 @@
 - **Activities:** scrambling, climbing, mountaineering, alpine
 - **Conditions:** rock, snow, wet, scree, technical-trail
 - **Fabric:** Vibram XS Flash 2 climbing-zone outsole with TPU shank and 360° rubber rand
+- **Product URL:** https://kejno.github.io/arcteryx-field-desk/?sku=ARC-VERTEX-AP#equipment
+- **Image URL:** https://kejno.github.io/arcteryx-field-desk/src/assets/images/gear_vertex_approach_shoe_1796044339126.jpg
 - **Summary:** Precision waterproof approach shoe combining sticky rock-climbing edging control with ankle support on steep talus and ridges.

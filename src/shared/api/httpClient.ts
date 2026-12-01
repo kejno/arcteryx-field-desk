@@ -23,6 +23,9 @@ export function getApiHeaders(includeJsonContentType = false): Record<string, st
 }
 
 export function assetUrl(assetPath: string): string {
+  if (/^https?:\/\//i.test(assetPath)) {
+    return assetPath;
+  }
   const clean = assetPath.replace(/^\/+/, '');
   const base = import.meta.env.BASE_URL || './';
   return `${base.endsWith('/') ? base : `${base}/`}${clean}`;

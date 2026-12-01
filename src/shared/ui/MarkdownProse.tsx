@@ -1,8 +1,37 @@
 import React from 'react';
+import { assetUrl } from '../api/httpClient';
+import { isSafeHttpUrl } from '../lib/formatters';
+
+function isSafeMarkdownHref(href: string): boolean {
+  if (href.startsWith('/') || href.startsWith('#') || href.startsWith('?')) {
+    return true;
+  }
+  return isSafeHttpUrl(href);
+}
 
 function renderInline(text: string): React.ReactNode[] {
-  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const tokens = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g);
   return tokens.map((token, idx) => {
+    const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      if (isSafeMarkdownHref(href.trim())) {
+        const isExternal = /^https?:\/\//i.test(href.trim());
+        return (
+          <a
+            key={idx}
+            href={href.trim()}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+            className="font-medium text-[#1E40AF] underline underline-offset-2 hover:text-[#1E3A8A]"
+          >
+            {label}
+          </a>
+        );
+      }
+      return <React.Fragment key={idx}>{label}</React.Fragment>;
+    }
+
     if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
       return (
         <strong key={idx} className="font-semibold text-[#14181C]">
@@ -48,6 +77,29 @@ export function MarkdownProse({ content }: { content: string }) {
     if (!line) {
       flushList(`b-${index}`);
       return;
+    }
+
+    const imageMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imageMatch) {
+      const [, alt, srcRaw] = imageMatch;
+      const src = srcRaw.trim();
+      if (isSafeHttpUrl(src) || src.startsWith('/')) {
+        flushList(`img-${index}`);
+        blocks.push(
+          <figure
+            key={`img-${index}`}
+            className="my-2 max-w-[240px] rounded-lg overflow-hidden border border-[#E4E4E0] bg-[#F2F2EE]"
+          >
+            <img
+              src={assetUrl(src)}
+              alt={alt || "Arc'teryx equipment"}
+              referrerPolicy="no-referrer"
+              className="w-full aspect-[4/3] object-cover"
+            />
+          </figure>
+        );
+        return;
+      }
     }
 
     if (line.startsWith('### ') || line.startsWith('## ') || line.startsWith('# ')) {

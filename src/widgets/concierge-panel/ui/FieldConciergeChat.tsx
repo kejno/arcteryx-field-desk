@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Compass, Loader2, Plus, RotateCcw, Send } from 'lucide-react';
 import type { GearItem, SupportedCurrency, WeatherResult } from '../../../domain';
 import { useConciergeChat } from '../../../features/concierge-chat';
-import { formatPrice, formatWeight, isSafeHttpUrl, MarkdownProse } from '../../../shared';
+import { assetUrl, formatPrice, formatWeight, isSafeHttpUrl, MarkdownProse } from '../../../shared';
 
 interface FieldConciergeChatProps {
   catalog: GearItem[];
@@ -174,19 +174,36 @@ export function FieldConciergeChat({
                         {recommendedItems.map((item) => (
                           <div
                             key={item.sku}
-                            className="bg-white border border-[#E4E4E0] rounded-lg p-3.5 flex items-center justify-between gap-3"
+                            className="bg-white border border-[#E4E4E0] rounded-lg p-3 flex items-center justify-between gap-3"
                           >
-                            <div className="min-w-0">
-                              <button
-                                type="button"
-                                onClick={() => onInspectItem(item)}
-                                className="text-left text-sm font-semibold text-[#14181C] hover:text-[#1E40AF] transition-colors truncate block w-full cursor-pointer"
-                              >
-                                {item.name}
-                              </button>
-                              <div className="text-xs text-[#5B626A] font-mono tabular-nums mt-0.5 truncate">
-                                {item.layerRole} · {formatWeight(item.weightGrams)} ·{' '}
-                                {formatPrice(item.priceUsd, currency, fxRate)}
+                            <div className="flex items-center gap-3 min-w-0">
+                              {item.imageUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() => onInspectItem(item)}
+                                  className="w-14 aspect-[4/3] rounded-md overflow-hidden bg-[#F2F2EE] border border-[#EAEAE4] shrink-0 cursor-pointer"
+                                  aria-label={`Inspect ${item.name}`}
+                                >
+                                  <img
+                                    src={assetUrl(item.imageUrl)}
+                                    alt={item.name}
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-cover"
+                                  />
+                                </button>
+                              )}
+                              <div className="min-w-0">
+                                <button
+                                  type="button"
+                                  onClick={() => onInspectItem(item)}
+                                  className="text-left text-sm font-semibold text-[#14181C] hover:text-[#1E40AF] transition-colors truncate block w-full cursor-pointer"
+                                >
+                                  {item.name}
+                                </button>
+                                <div className="text-xs text-[#5B626A] font-mono tabular-nums mt-0.5 truncate">
+                                  {item.layerRole} · {formatWeight(item.weightGrams)} ·{' '}
+                                  {formatPrice(item.priceUsd, currency, fxRate)}
+                                </div>
                               </div>
                             </div>
                             <button

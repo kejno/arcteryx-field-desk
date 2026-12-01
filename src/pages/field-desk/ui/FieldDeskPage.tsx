@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ARCTERYX_CATALOG, type GearItem } from '../../../domain';
 import { ProductDetailModal } from '../../../entities/equipment';
 import { useKitBag } from '../../../entities/kit-bag';
@@ -47,6 +47,31 @@ export function FieldDeskPage() {
     clearKit,
   } = useKitBag(catalog);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const skuParam = params.get('sku')?.trim().toUpperCase();
+    if (!skuParam) return;
+    const matched = catalog.find((item) => item.sku.toUpperCase() === skuParam);
+    if (matched) {
+      setCategoryFilter(matched.category);
+      setInspectedItem(matched);
+      window.setTimeout(() => {
+        document.getElementById('equipment')?.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    }
+  }, [catalog]);
+
+  const handleInspectItem = (item: GearItem | null) => {
+    setInspectedItem(item);
+    const url = new URL(window.location.href);
+    if (item) {
+      url.searchParams.set('sku', item.sku);
+    } else {
+      url.searchParams.delete('sku');
+    }
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  };
+
   const jumpToLayerCategory = (category: CategoryFilter) => {
     setCategoryFilter(category);
     document.getElementById('equipment')?.scrollIntoView({ behavior: 'smooth' });
@@ -69,7 +94,7 @@ export function FieldDeskPage() {
                 activeLocation={activeLocation}
                 onWeatherDiscovered={applyDiscoveredWeather}
                 onAddToKit={addItem}
-                onInspectItem={setInspectedItem}
+                onInspectItem={handleInspectItem}
               />
             </div>
 
@@ -95,7 +120,7 @@ export function FieldDeskPage() {
           currency={currency}
           fxRate={effectiveFxRate}
           justAddedSku={justAddedSku}
-          onInspectItem={setInspectedItem}
+          onInspectItem={handleInspectItem}
           onAddToKit={addItem}
         />
 
@@ -126,7 +151,7 @@ export function FieldDeskPage() {
         item={inspectedItem}
         currency={currency}
         fxRate={effectiveFxRate}
-        onClose={() => setInspectedItem(null)}
+        onClose={() => handleInspectItem(null)}
         onAddToKit={addItem}
       />
 

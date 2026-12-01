@@ -1,4 +1,5 @@
-import { Plus, X } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Link2, Plus, X } from 'lucide-react';
 import type { GearItem } from '../../../domain/equipment/equipment.types';
 import type { SupportedCurrency } from '../../../domain/weather/weather.types';
 import { assetUrl, formatPrice, formatWeight } from '../../../shared';
@@ -19,7 +20,22 @@ export function ProductDetailModal({
   onClose,
   onAddToKit,
 }: ProductDetailModalProps) {
+  const [copiedLink, setCopiedLink] = useState(false);
+
   if (!item) return null;
+
+  const handleCopyProductLink = async () => {
+    const shareUrl = `${window.location.origin}${window.location.pathname}?sku=${encodeURIComponent(
+      item.sku
+    )}#equipment`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 1800);
+    } catch {
+      // Fallback ignored if clipboard permissions are restricted
+    }
+  };
 
   return (
     <div
@@ -30,17 +46,31 @@ export function ProductDetailModal({
     >
       <div className="bg-white border border-[#E4E4E0] rounded-xl max-w-2xl w-full overflow-hidden">
         <div className="px-6 py-4 border-b border-[#E4E4E0] flex items-center justify-between gap-4">
-          <div className="text-xs font-mono text-[#5B626A]">
+          <div className="text-xs font-mono text-[#5B626A] truncate">
             {item.sku} · {item.category} · {item.layerRole}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close product specification"
-            className="p-1.5 text-[#5B626A] hover:text-[#14181C] rounded-lg hover:bg-[#F3F3EF] transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => void handleCopyProductLink()}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#434950] hover:text-[#14181C] rounded-lg hover:bg-[#F3F3EF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copiedLink ? (
+                <Check className="w-3.5 h-3.5 text-[#15803D]" />
+              ) : (
+                <Link2 className="w-3.5 h-3.5" />
+              )}
+              {copiedLink ? 'Link Copied' : 'Copy Link'}
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close product specification"
+              className="p-1.5 text-[#5B626A] hover:text-[#14181C] rounded-lg hover:bg-[#F3F3EF] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2">
